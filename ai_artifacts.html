@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -78,7 +78,7 @@ td:first-child{font-weight:700;white-space:nowrap}
 .hero p.sub{font-size:1.3rem;color:var(--ink-soft);max-width:30em;margin:0 0 var(--s3)}
 .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
 .facts li{border:1.5px solid var(--ink);border-radius:999px;padding:.25rem .9rem;font-size:.95rem;font-weight:600}
-.agenda{margin-top:var(--s4);display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;counter-reset:ag;padding:0;list-style:none}
+.agenda{margin-top:var(--s4);display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;counter-reset:ag;padding:0;list-style:none}
 .agenda li{font-size:.92rem;border-top:3px solid var(--blue);padding-top:.4rem;color:var(--ink-soft)}
 .agenda li b{display:block;color:var(--ink)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.agenda{grid-template-columns:repeat(2,1fr)}}
@@ -153,7 +153,188 @@ td:first-child{font-weight:700;white-space:nowrap}
 .url-keys span::before{content:"";display:inline-block;width:18px;height:4px;margin-right:.45rem;vertical-align:middle}
 .url-keys .k1::before{background:#9AA6B5}.url-keys .k2::before{background:var(--blue)}.url-keys .k3::before{background:var(--marker)}
 
-/* ---------- 2. 왜 HTML ---------- */
+/* ---------- 2. 개인 PC vs 서버 PC ---------- */
+.pcs{display:grid;grid-template-columns:1fr auto 1fr;gap:1.25rem;align-items:stretch}
+@media (max-width:900px){.pcs{grid-template-columns:1fr}.vs{justify-self:center}}
+.pc-card{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:1.3rem 1.4rem 1.2rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgba(24,33,46,.6)}
+.pc-card.mine:hover{border-color:#8A94A3}
+.pc-card.server:hover{border-color:var(--blue)}
+.pc-card .tag{display:inline-block;font-size:.85rem;font-weight:700;border-radius:999px;padding:.1rem .75rem}
+.pc-card.mine .tag{background:#E4E8EC;color:var(--ink-soft)}
+.pc-card.server .tag{background:var(--blue);color:#fff}
+.pc-card h3{margin:.4rem 0 0;font-size:1.4rem}
+.pc-art{height:200px;margin:.9rem 0 .6rem;border-radius:12px;overflow:hidden}
+.pc-card.mine .pc-art{background:#F1F3F5}
+.pc-card.server .pc-art{background:#EAF0FC}
+.pc-art svg{width:100%;height:100%;display:block}
+.pc-art .scr{transition:fill .35s}
+.pc-card.mine:hover .scr{fill:#FFFFFF}
+.pc-art .moon{transform-box:fill-box;transform-origin:center;transition:transform .5s}
+.pc-card.mine:hover .moon{transform:translateY(-5px) rotate(-18deg)}
+.pc-art .wire{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 6;animation:flow 1.6s linear infinite}
+.pc-card.server:hover .wire{animation-duration:.45s}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.pc-art .led{animation:blink 1.4s infinite}
+.pc-art .led:nth-of-type(2n){animation-delay:.5s}
+.pc-card.server:hover .led{animation-duration:.35s}
+@keyframes blink{50%{opacity:.25}}
+.pc-facts{margin:0}
+.pc-facts div{display:grid;grid-template-columns:6.5rem 1fr;gap:.8rem;padding:.55rem 0;border-top:1px solid #E4E8EC;font-size:1rem}
+.pc-facts dt{font-weight:750;color:var(--ink-soft);font-size:.92rem}
+.pc-facts dd{margin:0}
+.pc-facts code{font-family:var(--mono);font-size:.86rem;background:#F1F4F2;padding:.05rem .35rem;border-radius:4px;word-break:break-all}
+.vs{align-self:center;font-weight:900;font-size:1.2rem;color:var(--blue);width:58px;height:58px;border-radius:50%;border:3px solid var(--blue);display:grid;place-items:center;background:var(--sheet)}
+
+/* 밤 10시 장면 */
+.night{margin-top:var(--s4);background:#141B2B;color:#E6ECF7;border-radius:18px;padding:1.4rem 1.5rem 1.5rem;
+  background-image:radial-gradient(#ffffff55 1px,transparent 1.5px),radial-gradient(#ffffff33 1px,transparent 1.5px);
+  background-size:90px 70px,130px 110px;background-position:10px 20px,60px 45px}
+.night-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}
+.night-top p{margin:0;font-size:1.12rem}
+.night .seg{border-color:#E6ECF7;margin:0}
+.night .seg button{color:#E6ECF7}
+.night .seg button[aria-pressed=true]{background:var(--marker);color:var(--ink)}
+.night-scene{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.2rem;margin:1.8rem 0 1.2rem}
+.n-dev{text-align:center;font-size:.85rem;color:#AEB9CC;min-width:120px}
+.n-phone{width:72px;height:126px;border:5px solid #E6ECF7;border-radius:14px;margin:0 auto .5rem;background:#0B1020;display:grid;place-items:center;padding:6px}
+.n-page{width:100%;height:100%;background:#fff;border-radius:4px;padding:6px 5px;display:grid;gap:5px;align-content:start}
+.n-page i{height:5px;background:#C9D4EA;border-radius:2px}
+.n-page i:first-child{height:9px;background:var(--blue);width:70%}
+.n-err{color:#FF8A75;font-weight:800;font-size:.68rem;text-align:center;line-height:1.35}
+.n-line{position:relative;height:4px;background:repeating-linear-gradient(90deg,#5B6B8C 0 10px,transparent 10px 18px)}
+.n-dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--marker);box-shadow:0 0 14px var(--marker)}
+.n-x{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#FF6B57;font-size:2rem;font-weight:900;line-height:1;background:#141B2B;padding:0 .35rem}
+.night[data-where=pc] .n-dot{animation:goStop 1.8s ease-in infinite}
+.night[data-where=server] .n-dot{animation:goAll 1.5s linear infinite}
+.night[data-where=server] .n-x{display:none}
+.night[data-where=server] .n-line{background:repeating-linear-gradient(90deg,var(--marker) 0 10px,transparent 10px 18px)}
+@keyframes goStop{0%{left:0;opacity:1}55%{left:calc(50% - 30px);opacity:1}75%,100%{left:calc(50% - 30px);opacity:0}}
+@keyframes goAll{from{left:0}to{left:calc(100% - 14px)}}
+.night[data-where=pc] .n-page,.night[data-where=server] .n-err{display:none}
+.n-mon{width:120px;height:78px;border:5px solid #E6ECF7;border-radius:8px;background:#05070D;margin:0 auto;display:grid;place-items:center;color:#5B6B8C;font-weight:800;font-size:1.1rem;letter-spacing:.1em}
+.n-stand{width:44px;height:10px;background:#E6ECF7;margin:0 auto .5rem;border-radius:0 0 6px 6px}
+.n-rack{width:84px;height:128px;background:#2A3550;border:3px solid #E6ECF7;border-radius:8px;margin:0 auto .5rem;display:grid;gap:6px;padding:8px;align-content:center}
+.n-rack span{height:28px;background:#18213A;border-radius:4px;display:flex;gap:5px;align-items:center;padding:0 7px}
+.n-rack i{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:blink 1.1s infinite}
+.n-rack i:nth-child(2){animation-delay:.4s;background:var(--marker)}
+.night[data-where=pc] .n-rack,.night[data-where=pc] .n-rack-label,.night[data-where=server] .n-pc{display:none}
+.n-result{margin:0;font-size:1.08rem;border-top:1px solid #34405A;padding-top:1rem}
+.night[data-where=pc] .n-result b{color:#FF9A88}
+.night[data-where=server] .n-result b{color:#8FE3A8}
+@media (max-width:640px){.night-scene{grid-template-columns:1fr;justify-items:center}.n-line{width:4px;height:60px;background:repeating-linear-gradient(180deg,#5B6B8C 0 10px,transparent 10px 18px)}.n-dot{display:none}}
+
+/* 서버가 필요한 이유 */
+.why4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:w}
+.why4 li{background:var(--sheet);border:1.5px solid var(--rule);border-radius:14px;padding:1.1rem 1.2rem 1.2rem;transition:transform .25s,border-color .25s}
+.why4 li::before{counter-increment:w;content:counter(w);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--blue);color:var(--blue);font-weight:900;margin-bottom:.6rem;transition:background .25s,color .25s,transform .5s}
+.why4 li:hover{transform:translateY(-5px);border-color:var(--blue)}
+.why4 li:hover::before{background:var(--blue);color:#fff;transform:rotate(360deg)}
+.why4 h4{margin:0 0 .3rem;font-size:1.1rem}
+.why4 p{margin:0;font-size:.98rem;color:var(--ink-soft)}
+@media (max-width:960px){.why4{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.why4{grid-template-columns:1fr}}
+
+/* ---------- 3. 엑셀로 보는 DB ---------- */
+.db-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:var(--s4);align-items:start}
+@media (max-width:1040px){.db-grid{grid-template-columns:1fr}}
+.xl{background:#fff;border:1px solid #BFC7CF;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(24,33,46,.5);outline:4px solid transparent;outline-offset:5px;transition:outline-color .35s}
+.xl-title{background:#217346;color:#fff;font-size:.9rem;padding:.45rem .9rem;display:flex;align-items:center;gap:.6rem}
+.xl-logo{width:22px;height:22px;background:#fff;color:#217346;border-radius:4px;font-weight:900;display:grid;place-items:center;font-size:.8rem}
+.xl-title small{opacity:.85;margin-left:auto;font-size:.78rem}
+.xl-ribbon{display:flex;gap:1.1rem;font-size:.82rem;padding:.4rem .9rem;background:#F3F3F3;border-bottom:1px solid #DADDE1;color:#444;overflow-x:auto;white-space:nowrap}
+.xl-ribbon .on{color:#217346;font-weight:700;box-shadow:inset 0 -2px #217346}
+.xl-fx{display:flex;align-items:center;border-bottom:1px solid #DADDE1;font-size:.92rem}
+.xl-name{width:118px;flex:none;padding:.35rem .6rem;border-right:1px solid #DADDE1;font-family:var(--mono);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-fxi{padding:.35rem .6rem;color:#888;font-style:italic;border-right:1px solid #DADDE1;font-family:Georgia,serif}
+.xl-val{padding:.35rem .7rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xl-val.flash{animation:flash .7s}
+@keyframes flash{from{background:var(--marker)}}
+.xl-grid-wrap{overflow-x:auto}
+table.xl-grid{min-width:560px;font-size:.92rem;width:100%}
+.xl-grid th,.xl-grid td{border:1px solid #E1E4E8;padding:.42rem .6rem;white-space:nowrap;font-weight:400;transition:background .25s,box-shadow .25s,color .25s}
+.xl-grid thead th{background:#F3F3F3;color:#666;font-size:.8rem;text-align:center;font-weight:600;padding:.22rem}
+.xl-grid tbody th{background:#F3F3F3;color:#666;font-size:.8rem;text-align:center;width:38px;font-weight:600}
+.xl-grid tbody td{cursor:cell}
+.xl-grid tr[data-r="1"] td{font-weight:700;background:#F4F8F5}
+.xl-grid td.hx{background:#EEF3FF}
+.xl-grid td.hcell{box-shadow:inset 0 0 0 2px #217346}
+/* 단계별 강조 */
+.dbview[data-focus=value] tr[data-r="3"] td[data-c=C]{background:var(--marker);box-shadow:inset 0 0 0 3px #217346;font-weight:800}
+.dbview[data-focus=value] tr[data-r="3"] th,.dbview[data-focus=value] thead th[data-c=C]{background:#CFE5D7;color:#217346}
+.dbview[data-focus=field] td[data-c=C]{background:#FFF1A8}
+.dbview[data-focus=field] tr[data-r="1"] td[data-c=C]{background:var(--marker)}
+.dbview[data-focus=field] thead th[data-c=C]{background:#217346;color:#fff}
+.dbview[data-focus=record] tr[data-r="3"] td{background:#FFF1A8}
+.dbview[data-focus=record] tr[data-r="3"] th{background:#217346;color:#fff}
+.dbview[data-focus=table] tbody td{background:#FFF8D2}
+.dbview[data-focus=table] tr[data-r="1"] td{background:#FFE98A}
+.dbview[data-focus=table] .xl-tab.on{background:var(--marker);color:var(--ink)}
+.dbview[data-focus=db] .xl{outline-color:var(--blue)}
+.dbview[data-focus=db] .xl-tab{background:var(--marker);color:var(--ink)}
+.xl-tabs{display:flex;gap:2px;background:#F3F3F3;border-top:1px solid #DADDE1;padding:0 .6rem;font-size:.82rem}
+.xl-tab{padding:.35rem .9rem;color:#555;transition:background .3s,color .3s}
+.xl-tab.on{background:#fff;color:#217346;font-weight:700;box-shadow:inset 0 -3px #217346}
+.xl-plus{padding:.35rem .6rem;color:#888}
+.xl-hint{font-size:.92rem;color:var(--ink-soft);margin:.7rem 0 0}
+/* DB 그림 */
+.dbmap-wrap{margin-top:1.2rem;opacity:.32;filter:grayscale(1);transition:opacity .45s,filter .45s}
+.dbview[data-focus=db] .dbmap-wrap{opacity:1;filter:none}
+.dbmap-cap{margin:0 0 .6rem;font-weight:700}
+.dbmap-cap small{font-weight:500;color:var(--ink-soft)}
+.dbmap{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.5rem}
+.dbmap .tb{background:var(--sheet);border:2px solid var(--ink);border-radius:10px;overflow:hidden;font-size:.86rem;transition:transform .25s}
+.dbmap .tb:hover{transform:translateY(-4px)}
+.dbmap .tb b{display:block;background:var(--ink);color:#fff;padding:.25rem .6rem}
+.dbmap .tb span{display:block;padding:.12rem .6rem;border-top:1px solid #E4E8EC;color:var(--ink-soft)}
+.dbmap .tb.main{border-color:#217346}
+.dbmap .tb.main b{background:#217346}
+.dbmap .lk{font-size:.75rem;color:var(--blue);font-weight:700;text-align:center;line-height:1.25}
+.dbmap .lk::before{content:"";display:block;height:3px;width:40px;margin:0 auto .3rem;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 10px)}
+@media (max-width:640px){.dbmap{grid-template-columns:1fr}}
+/* 오른쪽 단계 설명 */
+.dbsteps{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.dbsteps button{width:100%;background:var(--sheet);border:2px solid var(--ink);border-radius:10px;padding:.6rem .15rem .5rem;display:grid;justify-items:center;gap:.35rem;color:var(--ink);transition:transform .2s,background .2s}
+.dbsteps button:hover{transform:translateY(-3px)}
+.dbsteps button[aria-selected=true]{background:var(--ink);color:#fff}
+.dbsteps .nm{font-weight:750;font-size:.88rem;line-height:1.2}
+.dbsteps .no{font-size:.75rem;font-weight:800;color:var(--blue)}
+.dbsteps button[aria-selected=true] .no{color:var(--marker)}
+.ic{--on:var(--blue);--off:#D3DBEA;display:grid;grid-template-columns:repeat(4,7px);gap:2px}
+.dbsteps button[aria-selected=true] .ic{--on:var(--marker);--off:#3A4456}
+.ic i{width:7px;height:7px;background:var(--off);border-radius:1px}
+.ic.v i:nth-child(7),.ic.f i:nth-child(4n+3),.ic.r i:nth-child(n+5):nth-child(-n+8),.ic.t i,.ic.d i{background:var(--on)}
+.ic.d{box-shadow:3px -3px 0 var(--off),6px -6px 0 var(--off)}
+.dbcard{min-height:330px}
+.dbcard.swap .dbc-body{animation:swapIn .35s ease-out}
+@keyframes swapIn{from{opacity:0;transform:translateY(8px)}}
+.dbc-step{margin:0;font-size:.85rem;font-weight:700;color:var(--blue)}
+.dbc-term{margin:.15rem 0 .5rem;font-size:1.8rem;font-weight:850;letter-spacing:-.02em}
+.dbc-term small{font-size:1rem;font-weight:500;color:var(--ink-soft);margin-left:.4rem}
+.dbc-desc{margin:0 0 .9rem;font-size:1.08rem}
+.dbc-map{margin:0}
+.dbc-map div{display:grid;grid-template-columns:6.5rem 1fr;gap:.8rem;padding:.5rem 0;border-top:1px solid #E4E8EC;font-size:1rem}
+.dbc-map dt{font-weight:750;color:var(--ink-soft);font-size:.92rem}
+.dbc-map dd{margin:0}
+.dbc-tip{margin:.8rem 0 0;font-size:.95rem;background:#FFFBEA;border-left:4px solid var(--marker);padding:.6rem .8rem;border-radius:0 8px 8px 0}
+.dbc-nav{display:flex;justify-content:space-between;margin-top:1rem}
+.dbc-nav button{border:2px solid var(--ink);background:var(--sheet);border-radius:8px;padding:.35rem .9rem;font-weight:650;font-size:.95rem;transition:background .2s,color .2s}
+.dbc-nav button:hover:not(:disabled){background:var(--ink);color:#fff}
+.dbc-nav button:disabled{opacity:.35;cursor:default}
+/* 정리표·비교 */
+.hov tbody tr td{transition:background .2s}
+.hov tbody tr:hover td{background:#F4F7FE}
+.xvd{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.xvd > div{background:var(--sheet);border:1.5px solid var(--rule);border-radius:14px;padding:1.1rem 1.2rem;transition:transform .25s,border-color .25s}
+.xvd > div:hover{transform:translateY(-5px);border-color:var(--blue)}
+.xvd h4{margin:0 0 .3rem;font-size:1.1rem}
+.xvd p{margin:.45rem 0 0;font-size:.98rem;display:grid;grid-template-columns:3.4rem 1fr;gap:.5rem;align-items:start}
+.xvd p b{font-size:.8rem;text-align:center;padding:.1rem 0;border-radius:6px;margin-top:.2rem}
+.xvd .x b{background:#E3F1E8;color:#217346}
+.xvd .d b{background:var(--blue-pale);color:var(--blue)}
+@media (max-width:860px){.xvd{grid-template-columns:1fr}}
+
+/* ---------- 4. 왜 HTML ---------- */
 .why-grid{display:grid;grid-template-columns:1fr 330px;gap:var(--s4);align-items:start}
 @media (max-width:960px){.why-grid{grid-template-columns:1fr}}
 .phone-box{text-align:center}
@@ -304,11 +485,13 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   <nav aria-label="강의 순서">
     <span class="brand">파일 말고 링크로</span>
     <a href="#s1">웹이란</a>
-    <a href="#s2">왜 HTML</a>
-    <a href="#s3">만드는 과정</a>
-    <a href="#s4">결과물 예시</a>
-    <a href="#s5">공유 방법</a>
-    <a href="#s6">주의할 점</a>
+    <a href="#s2">서버 PC</a>
+    <a href="#s3">엑셀과 DB</a>
+    <a href="#s4">왜 HTML</a>
+    <a href="#s5">만드는 과정</a>
+    <a href="#s6">결과물 예시</a>
+    <a href="#s7">공유 방법</a>
+    <a href="#s8">주의할 점</a>
     <span class="hint">← → 키로 넘기기</span>
   </nav>
   <div class="progress" id="progress"></div>
@@ -328,6 +511,8 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
     </ul>
     <ol class="agenda">
       <li><b>웹이란</b>집 짓기로 이해하기</li>
+      <li><b>서버 PC</b>내 PC와 무엇이 다른가</li>
+      <li><b>엑셀과 DB</b>데이터 창고의 구조</li>
       <li><b>왜 HTML</b>워드·PPT와 비교</li>
       <li><b>만드는 과정</b>요청부터 고치기까지</li>
       <li><b>공유 방법</b>무료·유료 조건</li>
@@ -355,7 +540,7 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
     <div class="sec-no">1</div>
     <h2>웹이란? 집 짓기로 이해하기</h2>
     <p class="lead">웹페이지는 인터넷 위에 지은 집이고, URL은 그 집의 주소입니다.</p>
-    <p class="time">00:03 – 00:13 · 10분</p>
+    <p class="time">00:03 – 00:10 · 7분</p>
   </div>
 
   <div class="web-grid">
@@ -411,13 +596,223 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   </div>
 </section>
 
-<!-- ========== 2. 왜 HTML ========== -->
+<!-- ========== 2. 개인 PC와 서버 PC ========== -->
 <section id="s2">
   <div class="sec-head">
     <div class="sec-no">2</div>
+    <h2>개인 PC와 서버 PC, 무엇이 다를까?</h2>
+    <p class="lead">내 PC는 나 혼자 쓰는 책상이고, 서버 PC는 모두를 위해 24시간 문을 여는 가게입니다.</p>
+    <p class="time">00:10 – 00:15 · 5분</p>
+  </div>
+
+  <div class="pcs">
+    <article class="pc-card mine">
+      <span class="tag">개인 PC</span>
+      <h3>내 책상 위 컴퓨터</h3>
+      <div class="pc-art" aria-hidden="true">
+        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+          <g class="moon"><circle cx="272" cy="40" r="15" fill="#FFD84A"/><circle cx="280" cy="33" r="13" fill="#F1F3F5"/></g>
+          <text x="272" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#4A5566">퇴근하면 꺼짐</text>
+          <rect x="30" y="160" width="260" height="8" rx="4" fill="#C7CED6"/>
+          <rect x="100" y="42" width="130" height="88" rx="8" fill="#18212E"/>
+          <rect class="scr" x="108" y="50" width="114" height="68" rx="3" fill="#DCE4F7"/>
+          <rect x="116" y="60" width="60" height="7" rx="2" fill="#1F44A8"/>
+          <rect x="116" y="74" width="96" height="5" rx="2" fill="#9FB1DA"/>
+          <rect x="116" y="84" width="80" height="5" rx="2" fill="#9FB1DA"/>
+          <text x="116" y="108" font-size="9" font-family="Consolas,monospace" fill="#1F44A8">C:\내문서\보고서</text>
+          <rect x="155" y="130" width="20" height="18" fill="#18212E"/>
+          <rect x="132" y="146" width="66" height="9" rx="4" fill="#18212E"/>
+          <circle cx="58" cy="104" r="14" fill="#4A5566"/>
+          <path d="M34 160 q24 -46 48 0z" fill="#4A5566"/>
+          <text x="58" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="#4A5566">나 혼자</text>
+        </svg>
+      </div>
+      <dl class="pc-facts">
+        <div><dt>누가 쓰나</dt><dd>나 혼자</dd></div>
+        <div><dt>켜져 있는 때</dt><dd>출근해서 퇴근할 때까지</dd></div>
+        <div><dt>파일 주소</dt><dd><code>C:\내문서\보고서.html</code><br>나만 들어갈 수 있는 주소</dd></div>
+        <div><dt>여럿이 동시에</dt><dd>안 됨. 다른 사람이 내 PC에 들어올 길이 없음</dd></div>
+        <div><dt>비유</dt><dd>우리 집 책상 서랍</dd></div>
+      </dl>
+    </article>
+
+    <div class="vs" aria-hidden="true">VS</div>
+
+    <article class="pc-card server">
+      <span class="tag">서버 PC</span>
+      <h3>늘 켜 둔 공용 컴퓨터</h3>
+      <div class="pc-art" aria-hidden="true">
+        <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+          <path class="wire" d="M62 54 L126 66"/>
+          <path class="wire" d="M62 144 L126 136"/>
+          <path class="wire" d="M258 54 L194 66"/>
+          <path class="wire" d="M258 144 L194 136"/>
+          <rect x="126" y="24" width="68" height="144" rx="8" fill="#18212E"/>
+          <rect x="134" y="34" width="52" height="34" rx="4" fill="#2A3550"/>
+          <rect x="134" y="79" width="52" height="34" rx="4" fill="#2A3550"/>
+          <rect x="134" y="124" width="52" height="34" rx="4" fill="#2A3550"/>
+          <circle class="led" cx="145" cy="51" r="4" fill="#4ADE80"/><circle class="led" cx="157" cy="51" r="4" fill="#FFD84A"/>
+          <circle class="led" cx="145" cy="96" r="4" fill="#4ADE80"/><circle class="led" cx="157" cy="96" r="4" fill="#FFD84A"/>
+          <circle class="led" cx="145" cy="141" r="4" fill="#4ADE80"/><circle class="led" cx="157" cy="141" r="4" fill="#FFD84A"/>
+          <rect x="166" y="48" width="14" height="6" rx="2" fill="#5B6B8C"/><rect x="166" y="93" width="14" height="6" rx="2" fill="#5B6B8C"/><rect x="166" y="138" width="14" height="6" rx="2" fill="#5B6B8C"/>
+          <g fill="#4A5566">
+            <circle cx="44" cy="42" r="10"/><path d="M28 78 q16 -30 32 0z"/>
+            <circle cx="44" cy="132" r="10"/><path d="M28 168 q16 -30 32 0z"/>
+            <circle cx="276" cy="42" r="10"/><path d="M260 78 q16 -30 32 0z"/>
+            <circle cx="276" cy="132" r="10"/><path d="M260 168 q16 -30 32 0z"/>
+          </g>
+          <text x="160" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#1F44A8">24시간 켜짐 · 여럿이 동시에</text>
+        </svg>
+      </div>
+      <dl class="pc-facts">
+        <div><dt>누가 쓰나</dt><dd>주소와 권한이 있는 여러 사람</dd></div>
+        <div><dt>켜져 있는 때</dt><dd>24시간 365일</dd></div>
+        <div><dt>파일 주소</dt><dd><code>https://intranet.회사.com/report</code><br>다른 사람도 찾아올 수 있는 주소(URL)</dd></div>
+        <div><dt>여럿이 동시에</dt><dd>됨. 여러 명이 한꺼번에 열어도 모두 같은 최신본</dd></div>
+        <div><dt>비유</dt><dd>24시간 문을 여는 편의점</dd></div>
+      </dl>
+    </article>
+  </div>
+  <p class="note" style="margin-top:1.25rem"><strong>서버도 생김새는 보통 컴퓨터입니다.</strong> 다른 점은 <mark>누구를 위해, 얼마나 오래 켜 두느냐</mark>입니다. 서버를 직접 살 필요는 없습니다. 1번에서 본 <strong>호스팅</strong>이 바로 남의 서버를 빌려 쓰는 일입니다.</p>
+
+  <div class="night" id="night" data-where="pc">
+    <div class="night-top">
+      <p><b>밤 10시</b>, 내가 퇴근한 뒤 팀장님이 휴대전화로 보고서 링크를 눌렀습니다.</p>
+      <div class="seg" role="group" aria-label="보고서를 둔 곳 고르기">
+        <button type="button" data-where="pc" aria-pressed="true">보고서가 내 PC에 있으면</button>
+        <button type="button" data-where="server" aria-pressed="false">서버에 있으면</button>
+      </div>
+    </div>
+    <div class="night-scene" aria-hidden="true">
+      <div class="n-dev">
+        <div class="n-phone"><div class="n-page"><i></i><i></i><i></i><i></i><i></i></div><div class="n-err">페이지를<br>열 수<br>없음</div></div>
+        팀장님 휴대전화
+      </div>
+      <div class="n-line"><i class="n-dot"></i><b class="n-x">✕</b></div>
+      <div class="n-dev">
+        <div class="n-pc"><div class="n-mon">Zzz</div><div class="n-stand"></div>내 PC (전원 꺼짐)</div>
+        <div class="n-rack"><span><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i></span></div>
+        <div class="n-rack-label">서버 PC (24시간 켜짐)</div>
+      </div>
+    </div>
+    <p class="n-result" id="nightResult" aria-live="polite"></p>
+  </div>
+
+  <h3>왜 서버 PC가 필요할까요? 네 줄 요약</h3>
+  <ol class="why4">
+    <li><h4>늘 켜져 있어서</h4><p>내가 퇴근하거나 휴가를 가도 동료는 언제든 열어 봅니다.</p></li>
+    <li><h4>주소가 있어서</h4><p>링크(URL) 하나만 보내면 PC든 휴대전화든 찾아옵니다.</p></li>
+    <li><h4>여럿이 동시에 봐서</h4><p>여러 명이 한꺼번에 열어도 모두 같은 최신본을 봅니다.</p></li>
+    <li><h4>자료를 한곳에 모아서</h4><p>설문 응답이나 신청 명단이 서버 안 창고(DB)에 쌓입니다. DB는 다음 3번에서 봅니다.</p></li>
+  </ol>
+  <p class="prose" style="margin-top:1rem">Claude 아티팩트 공유, ChatGPT Sites, 깃허브 Pages는 모두 <strong>서버를 빌려주는 서비스</strong>입니다. 그래서 내 PC를 꺼도 링크가 열립니다.</p>
+</section>
+
+<!-- ========== 3. 엑셀로 보는 DB ========== -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-no">3</div>
+    <h2>엑셀 화면으로 이해하는 DB</h2>
+    <p class="lead">DB(데이터베이스)는 매일 쓰는 엑셀 표와 거의 같은 모양입니다. 가장 작은 것부터 큰 것까지 다섯 단계로 봅니다.</p>
+    <p class="time">00:15 – 00:22 · 7분</p>
+  </div>
+
+  <div class="db-grid">
+    <div class="dbview" id="dbView" data-focus="value">
+      <div class="xl">
+        <div class="xl-title"><span class="xl-logo" aria-hidden="true">X</span>교육신청_명단.xlsx<small>교육용 가상 자료</small></div>
+        <div class="xl-ribbon" aria-hidden="true"><span>파일</span><span class="on">홈</span><span>삽입</span><span>페이지 레이아웃</span><span>수식</span><span>데이터</span><span>검토</span></div>
+        <div class="xl-fx"><span class="xl-name" id="xlName" title="이름 상자">C3</span><span class="xl-fxi" aria-hidden="true">fx</span><span class="xl-val" id="xlVal">인사팀</span></div>
+        <div class="xl-grid-wrap">
+          <table class="xl-grid" id="xlGrid">
+            <thead><tr><th class="corner"></th><th data-c="A">A</th><th data-c="B">B</th><th data-c="C">C</th><th data-c="D">D</th><th data-c="E">E</th></tr></thead>
+            <tbody>
+              <tr data-r="1"><th>1</th><td data-c="A">신청번호</td><td data-c="B">이름</td><td data-c="C">부서</td><td data-c="D">교육 과정</td><td data-c="E">신청일</td></tr>
+              <tr data-r="2"><th>2</th><td data-c="A">1001</td><td data-c="B">김하늘</td><td data-c="C">영업기획팀</td><td data-c="D">AI 기초</td><td data-c="E">2026-12-01</td></tr>
+              <tr data-r="3"><th>3</th><td data-c="A">1002</td><td data-c="B">이바다</td><td data-c="C">인사팀</td><td data-c="D">AI 기초</td><td data-c="E">2026-12-02</td></tr>
+              <tr data-r="4"><th>4</th><td data-c="A">1003</td><td data-c="B">박구름</td><td data-c="C">재무팀</td><td data-c="D">HTML 공유</td><td data-c="E">2026-12-02</td></tr>
+              <tr data-r="5"><th>5</th><td data-c="A">1004</td><td data-c="B">최나무</td><td data-c="C">영업기획팀</td><td data-c="D">HTML 공유</td><td data-c="E">2026-12-03</td></tr>
+              <tr data-r="6"><th>6</th><td data-c="A">1005</td><td data-c="B">정햇살</td><td data-c="C">마케팅팀</td><td data-c="D">AI 기초</td><td data-c="E">2026-12-04</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="xl-tabs" aria-hidden="true"><span class="xl-tab on">교육신청</span><span class="xl-tab">직원</span><span class="xl-tab">교육과정</span><span class="xl-plus">+</span></div>
+      </div>
+      <p class="xl-hint">칸에 마우스를 올리면 위쪽 이름 상자에 칸 주소가, 수식 입력줄에 그 칸의 데이터값이 보입니다.</p>
+
+      <div class="dbmap-wrap">
+        <p class="dbmap-cap">DB = 테이블 여러 개를 모아 서로 연결한 창고 <small>(5단계 「DB」를 누르면 켜집니다)</small></p>
+        <div class="dbmap">
+          <div class="tb"><b>직원</b><span>사번</span><span>이름</span><span>부서</span><span>연락처</span></div>
+          <div class="lk">누가<br>신청했나</div>
+          <div class="tb main"><b>교육신청</b><span>신청번호</span><span>이름</span><span>부서</span><span>교육 과정</span><span>신청일</span></div>
+          <div class="lk">어떤<br>과정인가</div>
+          <div class="tb"><b>교육과정</b><span>과정명</span><span>강사</span><span>날짜</span><span>정원</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dbside">
+      <ol class="dbsteps" role="tablist" aria-label="DB 구조 5단계, 작은 것부터">
+        <li><button type="button" role="tab" aria-selected="true" data-db="0"><span class="ic v" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="no">1</span><span class="nm">데이터값</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-db="1"><span class="ic f" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="no">2</span><span class="nm">필드</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-db="2"><span class="ic r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="no">3</span><span class="nm">레코드</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-db="3"><span class="ic t" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="no">4</span><span class="nm">테이블</span></button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-db="4"><span class="ic d" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="no">5</span><span class="nm">DB</span></button></li>
+      </ol>
+      <article class="panel dbcard" id="dbCard" role="tabpanel" aria-live="polite">
+        <div class="dbc-body">
+          <p class="dbc-step" id="dbcStep"></p>
+          <h3 class="dbc-term" id="dbcTerm"></h3>
+          <p class="dbc-desc" id="dbcDesc"></p>
+          <dl class="dbc-map">
+            <div><dt>엑셀에서는</dt><dd id="dbcXl"></dd></div>
+            <div><dt>명함으로 치면</dt><dd id="dbcCard"></dd></div>
+            <div><dt>이 명단에서는</dt><dd id="dbcHere"></dd></div>
+          </dl>
+          <p class="dbc-tip" id="dbcTip"></p>
+        </div>
+        <div class="dbc-nav"><button type="button" id="dbPrev">이전 단계</button><button type="button" id="dbNext">다음 단계</button></div>
+      </article>
+    </div>
+  </div>
+
+  <h3>한눈에 정리</h3>
+  <div class="tbl-wrap">
+    <table class="hov">
+      <thead><tr><th scope="col">순서</th><th scope="col">DB 용어</th><th scope="col">엑셀에서는</th><th scope="col">명함으로 치면</th><th scope="col">교육 신청 명단에서는</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>데이터값</strong></td><td>셀(칸) 하나에 든 값</td><td>명함에 적힌 「인사팀」</td><td>인사팀</td></tr>
+        <tr><td>2</td><td><strong>필드</strong></td><td>열(세로줄)과 맨 위 제목</td><td>명함마다 「부서」를 적는 자리</td><td>부서</td></tr>
+        <tr><td>3</td><td><strong>레코드</strong></td><td>행(가로줄) 하나</td><td>명함 한 장</td><td>1002번 이바다의 신청 한 건</td></tr>
+        <tr><td>4</td><td><strong>테이블</strong></td><td>시트 한 장</td><td>명함첩 한 권</td><td>교육신청 시트</td></tr>
+        <tr><td>5</td><td><strong>DB</strong></td><td>통합 문서(엑셀 파일) 하나와 비슷</td><td>명함첩이 여러 권 꽂힌 책장</td><td>교육신청 + 직원 + 교육과정</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>엑셀이 있는데 DB는 왜 따로 쓸까요?</h3>
+  <div class="xvd">
+    <div><h4>두는 곳</h4>
+      <p class="x"><b>엑셀</b><span>내 PC의 파일. 메일로 돌리면 「최종_v3」 같은 사본이 여러 개 생깁니다.</span></p>
+      <p class="d"><b>DB</b><span>서버 한곳에 원본 하나. 모두 같은 곳에 넣고 꺼냅니다.</span></p></div>
+    <div><h4>입력 규칙</h4>
+      <p class="x"><b>엑셀</b><span>날짜 칸에 「다음 주쯤」이라고 써도 들어갑니다.</span></p>
+      <p class="d"><b>DB</b><span>필드마다 정한 형식만 받습니다. 날짜 필드에는 날짜만 들어갑니다.</span></p></div>
+    <div><h4>여럿이 함께</h4>
+      <p class="x"><b>엑셀</b><span>각자 받은 파일을 고치면 누구 것이 최신인지 헷갈립니다.</span></p>
+      <p class="d"><b>DB</b><span>여러 사람이 동시에 입력해도 레코드가 한 줄씩 차곡차곡 쌓입니다.</span></p></div>
+  </div>
+  <p class="note" style="margin-top:1.25rem">웹페이지에 설문이나 신청 폼을 넣으면, 사람들이 입력한 내용이 이런 테이블에 <strong>레코드 한 줄씩</strong> 쌓입니다. 이 테이블은 2번에서 본 <strong>서버 PC</strong> 안에 있습니다. 5번 표의 「DB(데이터 저장)」 칸이 바로 이 이야기입니다.</p>
+</section>
+
+<!-- ========== 4. 왜 HTML ========== -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-no">4</div>
     <h2>왜 워드·PPT 대신 HTML인가?</h2>
     <p class="lead">받는 사람이 무엇으로 열든, 브라우저 하나면 바로 보입니다.</p>
-    <p class="time">00:13 – 00:21 · 8분</p>
+    <p class="time">00:22 – 00:27 · 5분</p>
   </div>
 
   <div class="why-grid">
@@ -469,13 +864,13 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   </div>
 </section>
 
-<!-- ========== 3. 만드는 과정 ========== -->
-<section id="s3">
+<!-- ========== 5. 만드는 과정 ========== -->
+<section id="s5">
   <div class="sec-head">
-    <div class="sec-no">3</div>
+    <div class="sec-no">5</div>
     <h2>AI로 HTML 결과물 만들기</h2>
     <p class="lead">말로 부탁하고, 보고, 고치면 됩니다. 코드는 읽지 않아도 됩니다.</p>
-    <p class="time">00:21 – 00:39 · 18분 (결과물 예시 포함)</p>
+    <p class="time">00:27 – 00:41 · 14분 (결과물 예시 포함)</p>
   </div>
 
   <ol class="steps" role="tablist" aria-label="만드는 5단계">
@@ -523,7 +918,7 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   </div>
 
   <h3>어떤 도구로 만들까? Claude 아티팩트 vs ChatGPT Sites</h3>
-  <p class="prose"><strong>DB(데이터베이스)</strong>는 페이지에 입력한 내용을 넣어 두는 <strong>창고</strong>입니다. 설문 응답이나 신청 명단처럼 <strong>다음에 열어도 남아 있어야 하는 내용</strong>이 있을 때 필요합니다. 읽기만 하는 보고서라면 없어도 됩니다.</p>
+  <p class="prose"><strong>DB(데이터베이스)</strong>는 페이지에 입력한 내용을 넣어 두는 <strong>창고</strong>입니다(3번 참고). 설문 응답이나 신청 명단처럼 <strong>다음에 열어도 남아 있어야 하는 내용</strong>이 있을 때 필요합니다. 읽기만 하는 보고서라면 없어도 됩니다.</p>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th scope="col">항목</th><th scope="col">Claude 아티팩트</th><th scope="col">ChatGPT Sites</th></tr></thead>
@@ -556,16 +951,16 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
       </tbody>
     </table>
   </div>
-  <p class="note" style="margin-top:.8rem">2026년 12월 15일 공식 도움말 기준입니다. 고객 정보처럼 민감한 내용은 어느 도구든 DB에 넣지 않습니다(6번 참고).</p>
+  <p class="note" style="margin-top:.8rem">2026년 12월 15일 공식 도움말 기준입니다. 고객 정보처럼 민감한 내용은 어느 도구든 DB에 넣지 않습니다(8번 참고).</p>
 </section>
 
-<!-- ========== 4. 시연 결과물 ========== -->
-<section id="s4">
+<!-- ========== 6. 시연 결과물 ========== -->
+<section id="s6">
   <div class="sec-head">
-    <div class="sec-no">4</div>
+    <div class="sec-no">6</div>
     <h2>시연할 결과물 세 가지</h2>
     <p class="lead">같은 업무 자료도 목적에 따라 보고서, 실행 목록, 대시보드가 됩니다.</p>
-    <p class="time">3번 시연 안에서 진행 · 미리 만든 완성본 사용</p>
+    <p class="time">5번 시연 안에서 진행 · 미리 만든 완성본 사용</p>
   </div>
 
   <div class="demos">
@@ -611,13 +1006,13 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   <p class="note" style="margin-top:1.5rem">생성에는 시간이 걸릴 수 있으니 <strong>원본 자료, 요청문, 첫 결과, 고친 결과, 공유 화면을 미리 준비</strong>해 두고, 실시간 생성은 하나만 보여 줍니다. 모든 화면에는 '교육용 가상 자료'라고 표시합니다.</p>
 </section>
 
-<!-- ========== 5. 공유 ========== -->
-<section id="s5">
+<!-- ========== 7. 공유 ========== -->
+<section id="s7">
   <div class="sec-head">
-    <div class="sec-no">5</div>
+    <div class="sec-no">7</div>
     <h2>공유하는 방법</h2>
     <p class="lead">누가 볼지 먼저 정하고, 그에 맞는 방법을 고릅니다.</p>
-    <p class="time">00:39 – 00:48 · 9분 · 2026년 12월 15일 공식 도움말 기준</p>
+    <p class="time">00:41 – 00:49 · 8분 · 2026년 12월 15일 공식 도움말 기준</p>
   </div>
 
   <div class="two-way">
@@ -698,13 +1093,13 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
   <p class="prose" style="margin-top:.7rem">오른쪽으로 갈수록 넓어집니다. 링크는 한 번 전달되면 어디까지 퍼질지 모릅니다. 공유 전에는 <strong>로그아웃한 상태나 받는 사람과 같은 권한으로 직접 열어 보세요.</strong></p>
 </section>
 
-<!-- ========== 6. 주의 ========== -->
-<section id="s6" style="border-bottom:0">
+<!-- ========== 8. 주의 ========== -->
+<section id="s8" style="border-bottom:0">
   <div class="sec-head">
-    <div class="sec-no">6</div>
+    <div class="sec-no">8</div>
     <h2>올리기 전에 꼭 확인할 것</h2>
     <p class="lead">보기 좋은 화면에 사실 확인과 권한 확인을 더해야 업무 자료가 됩니다.</p>
-    <p class="time">00:48 – 00:54 · 6분</p>
+    <p class="time">00:49 – 00:55 · 6분</p>
   </div>
 
   <div class="lights">
@@ -741,7 +1136,7 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
 <script>
 (()=>{
   /* 상단 목차: 현재 섹션 표시 + 진행 막대 */
-  const ids=['s0','s1','s2','s3','s4','s5','s6'];
+  const ids=['s0','s1','s2','s3','s4','s5','s6','s7','s8'];
   const secs=ids.map(id=>document.getElementById(id));
   const links=[...document.querySelectorAll('.topbar a')];
   const bar=document.getElementById('progress');
@@ -786,9 +1181,78 @@ footer{max-width:1180px;margin:0 auto;padding:var(--s4) 1.25rem var(--s5);font-s
     document.getElementById('moreBtn').textContent=box.classList.contains('open')?'접기':'자세히 보기';
   });
 
+  /* 밤 10시: 내 PC vs 서버 */
+  const night=document.getElementById('night'),nRes=document.getElementById('nightResult');
+  const nightTxt={
+    pc:'<b>열리지 않습니다.</b> 내 PC는 퇴근하면서 꺼졌고, C:\\로 시작하는 주소는 원래 나만 들어갈 수 있는 주소입니다.',
+    server:'<b>바로 열립니다.</b> 서버는 밤에도 켜져 있고, 다른 사람도 찾아올 수 있는 주소(URL)가 있습니다.'
+  };
+  function setNight(w){
+    night.dataset.where=w;nRes.innerHTML=nightTxt[w];
+    night.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.where===w));
+  }
+  night.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setNight(b.dataset.where)));
+  setNight('pc');
+
+  /* 엑셀로 보는 DB 5단계 */
+  const dbData=[
+    {k:'value',term:'데이터값',en:'Value',desc:'칸 하나에 들어 있는 값 하나입니다. 더 쪼개면 뜻이 없어지는 가장 작은 정보입니다.',xl:'셀(칸) 하나에 입력한 내용',card:'명함에 적힌 「인사팀」 세 글자',here:'C3 칸의 「인사팀」',tip:'「1002」, 「이바다」, 「2026-12-02」도 모두 데이터값입니다.',name:'C3',val:'인사팀'},
+    {k:'field',term:'필드',en:'Field',desc:'같은 종류의 값이 세로로 모인 줄입니다. 맨 위에 적힌 「부서」가 필드 이름입니다.',xl:'열(세로줄)과 맨 위 제목',card:'명함마다 「부서」를 적는 자리',here:'C열 「부서」 필드, 데이터값 5개',tip:'DB는 필드마다 「글자만」, 「날짜만」처럼 담을 수 있는 형식을 정해 둡니다. 열, 컬럼(column)이라고도 부릅니다.',name:'C1:C6',val:'부서'},
+    {k:'record',term:'레코드',en:'Record',desc:'한 건의 정보가 가로로 모인 줄입니다. 신청 한 건이 레코드 하나입니다.',xl:'행(가로줄) 하나',card:'명함 한 장',here:'3행, 1002번 이바다의 신청 한 건',tip:'「인사팀」은 「부서」 필드와 1002번 레코드가 만나는 칸에 있습니다. 신청번호처럼 겹치지 않는 번호(기본 키)를 붙여 두면 이름이 같은 사람도 헷갈리지 않습니다. 행, 로우(row)라고도 부릅니다.',name:'A3:E3',val:'1002 | 이바다 | 인사팀 | AI 기초 | 2026-12-02'},
+    {k:'table',term:'테이블',en:'Table',desc:'필드와 레코드가 모인 표 하나입니다. 표 하나에는 한 가지 주제만 담습니다.',xl:'시트 한 장',card:'명함첩 한 권',here:'「교육신청」 시트, 필드 5개 × 레코드 5개',tip:'1행은 필드 이름이라 레코드로 세지 않습니다. 직원 정보와 교육 과정 정보는 다른 테이블에 따로 담습니다.',name:'A1:E6',val:'교육신청 표 전체'},
+    {k:'db',term:'DB',en:'데이터베이스 · Database',desc:'여러 테이블을 한곳에 모아 서로 연결해 둔 창고입니다. 보통 서버 PC 안에 있어서 여러 사람이 동시에 넣고 꺼냅니다.',xl:'통합 문서(엑셀 파일) 하나와 비슷',card:'명함첩이 여러 권 꽂힌 책장',here:'교육신청·직원·교육과정 테이블 3개 (엑셀 화면 아래 그림)',tip:'신청한 사람이 「직원」 테이블의 누구인지, 신청한 과정이 「교육과정」 테이블의 어느 과정인지 연결해서 찾아옵니다.',name:'교육신청_명단',val:'테이블 3개: 교육신청, 직원, 교육과정'}
+  ];
+  const dbView=document.getElementById('dbView'),xlName=document.getElementById('xlName'),xlVal=document.getElementById('xlVal');
+  const dbCard=document.getElementById('dbCard'),dbTabs=[...document.querySelectorAll('.dbsteps button')];
+  const dbPrev=document.getElementById('dbPrev'),dbNext=document.getElementById('dbNext');
+  let dbCur=0;
+  function showDb(i){
+    const d=dbData[i];
+    if(dbView.dataset.focus===d.k&&xlName.textContent===d.name)return;
+    dbView.dataset.focus=d.k;xlName.textContent=d.name;xlVal.textContent=d.val;
+    xlVal.classList.remove('flash');void xlVal.offsetWidth;xlVal.classList.add('flash');
+  }
+  function setDb(i){
+    dbCur=i;const d=dbData[i];
+    dbTabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));
+    showDb(i);
+    document.getElementById('dbcStep').textContent=(i+1)+' / 5 단계';
+    document.getElementById('dbcTerm').innerHTML=d.term+'<small>'+d.en+'</small>';
+    document.getElementById('dbcDesc').textContent=d.desc;
+    document.getElementById('dbcXl').textContent=d.xl;
+    document.getElementById('dbcCard').textContent=d.card;
+    document.getElementById('dbcHere').textContent=d.here;
+    document.getElementById('dbcTip').textContent=d.tip;
+    dbPrev.disabled=i===0;dbNext.disabled=i===4;
+    dbCard.classList.remove('swap');void dbCard.offsetWidth;dbCard.classList.add('swap');
+  }
+  dbTabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>setDb(i));
+    t.addEventListener('mouseenter',()=>showDb(i));
+    t.addEventListener('mouseleave',()=>showDb(dbCur));
+    t.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();const n=(i+(e.key==='ArrowRight'?1:4))%5;setDb(n);dbTabs[n].focus();}
+    });
+  });
+  dbPrev.addEventListener('click',()=>{if(dbCur>0)setDb(dbCur-1)});
+  dbNext.addEventListener('click',()=>{if(dbCur<4)setDb(dbCur+1)});
+  setDb(0);
+
+  /* 엑셀 칸에 마우스 올리기: 이름 상자·수식 입력줄 */
+  const xlGrid=document.getElementById('xlGrid'),xlBody=xlGrid.querySelector('tbody');
+  function clearHov(){xlGrid.querySelectorAll('.hx,.hcell').forEach(x=>x.classList.remove('hx','hcell'))}
+  xlBody.querySelectorAll('td').forEach(td=>td.addEventListener('mouseenter',()=>{
+    const r=td.parentElement.dataset.r,c=td.dataset.c;
+    clearHov();
+    xlBody.querySelectorAll('tr[data-r="'+r+'"] td, td[data-c="'+c+'"]').forEach(x=>x.classList.add('hx'));
+    td.classList.add('hcell');
+    xlName.textContent=c+r;xlVal.textContent=td.textContent;
+  }));
+  xlBody.addEventListener('mouseleave',()=>{clearHov();const d=dbData[dbCur];xlName.textContent=d.name;xlVal.textContent=d.val;});
+
   /* 휴대전화 비교 */
-  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.phone-box .seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.phone-box .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const web=b.dataset.view==='web';
     document.getElementById('screenWeb').hidden=!web;
     document.getElementById('screenPpt').hidden=web;
